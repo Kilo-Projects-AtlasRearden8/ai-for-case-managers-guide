@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tools - AI for Case Managers Guide</title>
+  <meta name="description" content="Small CLI utilities for common case management workflows">
+  <style>
+    body {font-family: Atkinson Hyperlegible, system-ui, sans-serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #333;}
+    h1, h2, h3 {color: #2a4b3c;}
+    a {color: #2a4b3c; text-decoration: none;}
+    a:hover {text-decoration: underline;}
+    .header {border-bottom: 2px solid #2a4b3c; padding-bottom: 1rem; margin-bottom: 1rem;}
+    .footer {font-size: 0.85em; color: #666; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd;}
+    .tool-card {background: #f8f8f8; border: 1px solid #ddd; margin: 1rem 0; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Tools</h1>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a> | <a href="docs.html">Manual</a> | <a href="prompts.html">Prompts</a>
+  </nav>
+
+  <main>
+    <div class="tool-card">
+      <h3>generate-note</h3>
+      <p>Draft a client note from bullet-point input</p>
+      <p><code>python -m aimcp generate-note "client data"</code></p>
+    </div>
+
+    <div class="tool-card">
+      <h3>summarize-records</h3>
+      <p>Summarize a client record file by focus area</p>
+      <p><code>python -m aimcp summarize-records "file.txt" --focus medications</code></p>
+    </div>
+
+    <div class="tool-card">
+      <h3>meeting-prep</h3>
+      <p>Generate a meeting agenda for case review</p>
+      <p><code>python -m aimcp meeting-prep --cases C1 C2 --topics T1 T2</code></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Copyright &copy; 2026 Asdale Dynamics, LLC. <a href="license.html">MIT License</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI for Case Managers Guide</title>
+  <meta name="description" "A beginner manual and toolkit for case managers in health and social services">
+  <style>
+    body {font-family: Atkinson Hyperlegible, system-ui, sans-serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #333;}
+    h1, h2, h3 {color: #2a4b3c;}
+    a {color: #2a4b3c; text-decoration: none;}
+    a:hover {text-decoration: underline;}
+    .header {border-bottom: 2px solid #2a4b3c; padding-bottom: 1rem; margin-bottom: 1rem;}
+    .footer {font-size: 0.85em; color: #666; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd;}
+    .page-header {margin-top: 2rem;}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AI for Case Managers Guide</h1>
+    <p><em>Beginner manual and toolkit for case managers in health and social services</em></p>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="docs.html">Manual</a></li>
+      <li><a href="prompts.html">Prompts</a></li>
+      <li><a href="tools.html">Tools</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <article class="page-header">
+      <h2>Welcome</h2>
+      <p>If you're managing cases with paper notebooks and sticky notes, you're in the right place. This guide is written in plain English, step by step, never condescending.</p>
+      <p>No EHR migration required. No API keys. No third-party services seeing your client data.</p>
+    </article>
+
+    <section>
+      <h3>Quick Start</h3>
+      <ol>
+        <li>Draft a client note: <code>python -m aimcp generate-note "your bullet points"</code></li>
+        <li>Summarize records: <code>python -m aimcp summarize-records notes/client-001.txt</code></li>
+        <li>Prep a meeting agenda: <code>python -m aimcp meeting-prep --cases C1 C2 --topics T1 T2</code></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Copyright &copy; 2026 Asdale Dynamics, LLC. MIT License.</p>
+  </footer>
+</body>
+</html>

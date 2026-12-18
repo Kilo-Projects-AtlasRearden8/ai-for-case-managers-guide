@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prompts - AI for Case Managers Guide</title>
+  <meta name="description" content="Reusable plain-English prompt library">
+  <style>
+    body {font-family: Atkinson Hyperlegible, system-ui, sans-serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #333;}
+    h1, h2, h3 {color: #2a4b3c;}
+    a {color: #2a4b3c; text-decoration: none;}
+    a:hover {text-decoration: underline;}
+    .header {border-bottom: 2px solid #2a4b3c; padding-bottom: 1rem; margin-bottom: 1rem;}
+    .footer {font-size: 0.85em; color: #666; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd;}
+    .prompt-box {background: #f8f8f8; border: 1px solid #ddd; margin: 1rem 0; padding: 1rem; font-family: monospace; white-space: pre-wrap;}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Prompts</h1>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a> | <a href="docs.html">Manual</a> | <a href="tools.html">Tools</a>
+  </nav>
+
+  <main>
+    <h2>Plain-English Prompt Library</h2>
+
+    <h3>Client Note Drafting</h3>
+    <div class="prompt-box">
+generate-note "client: M.F., 45, hypertension, housing instability
+- Landlord called: eviction notice posted on door, gives 5 days
+- Client says new BP med makes her dizzy in mornings
+- Met with benefits worker: SSI application pending since March
+- Referral sent to housing clinic on April 1, no callback yet
+- Next contact: client initiative call on Friday"
+    </div>
+
+    <h3>Record Summarization</h3>
+    <div class="prompt-box">
+summarize-records notes/client-001.txt --focus medications
+    </div>
+
+    <h3>Meeting Preparation</h3>
+    <div class="prompt-box">
+meeting-prep --cases client-001 client-002 client-003 --topics care-plan referrals
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Copyright &copy; 2026 Asdale Dynamics, LLC. <a href="license.html">MIT License</a>.</p>
+  </footer>
+</body>
+</html>
