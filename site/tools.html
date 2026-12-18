@@ -11,36 +11,84 @@
     a:hover {text-decoration: underline;}
     .header {border-bottom: 2px solid #2a4b3c; padding-bottom: 1rem; margin-bottom: 1rem;}
     .footer {font-size: 0.85em; color: #666; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd;}
-    .tool-card {background: #f8f8f8; border: 1px solid #ddd; margin: 1rem 0; padding: 1rem; }
+    nav a {margin-right: 1rem;}
+    .tool-card {background: #f8f8f8; border: 1px solid #ddd; margin: 1.5rem 0; padding: 1.5rem; border-radius: 4px;}
+    .tool-card h3 {margin-top: 0; display: flex; align-items: center; gap: 0.5rem;}
+    .cmd {background: #1e1e1e; color: #d4d4d4; padding: 0.75rem; border-radius: 4px; font-family: monospace; margin: 0.5rem 0; display: block; white-space: pre-wrap;}
+    .param {color: #9cdcfe;}
+    .arg {color: #ce9178;}
   </style>
 </head>
 <body>
   <div class="header">
-    <h1>Tools</h1>
+    <h1>CLI Tools Reference</h1>
+    <p>Three utilities for drafting notes, summarizing records, and prepping meetings</p>
   </div>
 
   <nav>
-    <a href="index.html">Home</a> | <a href="docs.html">Manual</a> | <a href="prompts.html">Prompts</a>
+    <a href="index.html">Home</a> | <a href="docs.html">Manual</a> | <a href="prompts.html">Prompts</a> | <a href="license.html">License</a>
   </nav>
 
   <main>
     <div class="tool-card">
       <h3>generate-note</h3>
-      <p>Draft a client note from bullet-point input</p>
-      <p><code>python -m aimcp generate-note "client data"</code></p>
+      <p>Draft a professional client note from bullet-point input. Outputs a structured note with Client Summary, Observations, and Plan sections in plain English.</p>
+      <code class="cmd">python3 -m aimcp generate-note <span class="arg">"client: M.F., 45, hypertension\n- Landlord: eviction notice 5 days\n- New BP med causing dizziness"</span></code>
+      <p><strong>Options:</strong></p>
+      <ul>
+        <li><code>--style plain-english</code> (default, only option currently)</li>
+      </ul>
+      <p><strong>Output:</strong> Formatted note ready for review and filing.</p>
     </div>
 
     <div class="tool-card">
       <h3>summarize-records</h3>
-      <p>Summarize a client record file by focus area</p>
-      <p><code>python -m aimcp summarize-records "file.txt" --focus medications</code></p>
+      <p>Summarize a client record file by topic. Reads a plain-text file and extracts entries matching the focus area.</p>
+      <code class="cmd">python3 -m aimcp summarize-records <span class="arg">examples/client-MF-001.txt</span> <span class="param">--focus medications</span></code>
+      <p><strong>Focus options:</strong></p>
+      <ul>
+        <li><code>--focus progress</code> — progress notes and observations</li>
+        <li><code>--focus medications</code> — medication entries, doses, changes</li>
+        <li><code>--focus needs</code> — identified needs and referrals</li>
+        <li><code>--focus all</code> — all of the above</li>
+      </ul>
+      <p><strong>Output:</strong> Concise summary of matching entries.</p>
     </div>
 
     <div class="tool-card">
       <h3>meeting-prep</h3>
-      <p>Generate a meeting agenda for case review</p>
-      <p><code>python -m aimcp meeting-prep --cases C1 C2 --topics T1 T2</code></p>
+      <p>Generate a meeting agenda for case review, supervision, or hand-off. Takes case identifiers and discussion topics.</p>
+      <code class="cmd">python3 -m aimcp meeting-prep <span class="arg">MF-001 JR-002 SK-003</span> <span class="param">--topics care-plan referrals follow-up</span></code>
+      <p><strong>Arguments:</strong></p>
+      <ul>
+        <li><code>cases</code> (required, one or more) — case identifiers</li>
+        <li><code>--topics</code> (optional, default: care-plan referrals) — discussion topics</li>
+      </ul>
+      <p><strong>Output:</strong> Complete agenda with welcome, case reviews, action items, next meeting date.</p>
     </div>
+
+    <section>
+      <h2>Using in Python Scripts</h2>
+      <pre><code>from aimcp import generate_note, summarize_records, meeting_prep
+
+# Draft a note
+note = generate_note("client: M.F., 45, hypertension\n- Landlord: eviction notice 5 days")
+
+# Summarize a record
+summary = summarize_records("examples/client-MF-001.txt", focus="medications")
+
+# Prep a meeting
+agenda = meeting_prep(["MF-001", "JR-002"], ["care-plan", "referrals"])</code></pre>
+    </section>
+
+    <section>
+      <h2>Example Data Files</h2>
+      <p>Test the tools with included examples:</p>
+      <ul>
+        <li><code>examples/client-MF-001.txt</code> — Housing crisis, hypertension, SSI pending (28 entries)</li>
+        <li><code>examples/client-JR-002.txt</code> — Diabetes, unemployment, employment gained (16 entries)</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">

@@ -1,0 +1,22 @@
+Generate a meeting agenda for a case review meeting:
+
+Cases: [LIST CASE IDs, e.g., client-MF-001, client-JR-002]
+Topics: [LIST TOPICS, e.g., care-plan, referrals, authorizations, follow-up]
+
+Format:
+**Meeting Agenda - [DATE]**
+
+**Cases to Review:** [LIST]
+
+**Discussion Topics:** [LIST]
+
+1. Welcome & Quick Wins (5 min)
+2. Case Reviews (15 min each)
+   - [Case ID]: Progress, barriers, referral status, next steps
+3. High-Priority Items Needing Team Input (10 min)
+   - [List specific decisions needed]
+4. Action Items (5 min)
+   - [Task] - [Owner] - [Due Date]
+5. Next Meeting: [DATE]
+
+Keep agenda to 1 page. Focus on decisions needed, not just information sharing.

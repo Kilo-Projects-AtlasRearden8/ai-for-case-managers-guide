@@ -1,0 +1,11 @@
+Extract all referrals from this client record and create a tracking table:
+
+[PASTE RECORD TEXT]
+
+Output format:
+| Date | Referral Type | Provider/Service | Status | Follow-up Due |
+|------|---------------|------------------|--------|---------------|
+| Apr 5 | Housing | Housing Clinic | Pending - waitlist 2 wks | Apr 19 |
+| Apr 8 | Legal | Legal Aid | Complete | N/A |
+
+Include only referrals explicitly mentioned in the text. Mark status as: Pending, Complete, Declined, or Unknown.

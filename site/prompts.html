@@ -11,40 +11,69 @@
     a:hover {text-decoration: underline;}
     .header {border-bottom: 2px solid #2a4b3c; padding-bottom: 1rem; margin-bottom: 1rem;}
     .footer {font-size: 0.85em; color: #666; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd;}
-    .prompt-box {background: #f8f8f8; border: 1px solid #ddd; margin: 1rem 0; padding: 1rem; font-family: monospace; white-space: pre-wrap;}
+    nav a {margin-right: 1rem;}
+    .prompt-card {background: #f8f8f8; border: 1px solid #ddd; margin: 1rem 0; padding: 1.5rem; border-radius: 4px;}
+    .prompt-card h3 {margin-top: 0;}
+    .prompt-preview {background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 4px; font-family: monospace; font-size: 0.9em; white-space: pre-wrap; max-height: 200px; overflow: auto;}
   </style>
 </head>
 <body>
   <div class="header">
-    <h1>Prompts</h1>
+    <h1>Prompt Library</h1>
+    <p>Ready-to-use plain-English prompts for any AI assistant (ChatGPT, Claude, local LLMs)</p>
   </div>
 
   <nav>
-    <a href="index.html">Home</a> | <a href="docs.html">Manual</a> | <a href="tools.html">Tools</a>
+    <a href="index.html">Home</a> | <a href="docs.html">Manual</a> | <a href="tools.html">Tools</a> | <a href="license.html">License</a>
   </nav>
 
   <main>
-    <h2>Plain-English Prompt Library</h2>
+    <section>
+      <h2>Included Prompt Files</h2>
 
-    <h3>Client Note Drafting</h3>
-    <div class="prompt-box">
-generate-note "client: M.F., 45, hypertension, housing instability
-- Landlord called: eviction notice posted on door, gives 5 days
-- Client says new BP med makes her dizzy in mornings
-- Met with benefits worker: SSI application pending since March
-- Referral sent to housing clinic on April 1, no callback yet
-- Next contact: client initiative call on Friday"
-    </div>
+      <div class="prompt-card">
+        <h3>basic_client_note.txt</h3>
+        <p>Structured case note from bullet points with Client Summary, Observations, and Plan sections.</p>
+        <a href="../prompts/basic_client_note.txt">View file</a>
+      </div>
 
-    <h3>Record Summarization</h3>
-    <div class="prompt-box">
-summarize-records notes/client-001.txt --focus medications
-    </div>
+      <div class="prompt-card">
+        <h3>referral_tracker.txt</h3>
+        <p>Extract all referrals from a record into a tracking table with status and follow-up dates.</p>
+        <a href="../prompts/referral_tracker.txt">View file</a>
+      </div>
 
-    <h3>Meeting Preparation</h3>
-    <div class="prompt-box">
-meeting-prep --cases client-001 client-002 client-003 --topics care-plan referrals
-    </div>
+      <div class="prompt-card">
+        <h3>medication_summary.txt</h3>
+        <p>Pull medication history with names, doses, start dates, changes, side effects, and related labs.</p>
+        <a href="../prompts/medication_summary.txt">View file</a>
+      </div>
+
+      <div class="prompt-card">
+        <h3>meeting_agenda.txt</h3>
+        <p>Generate meeting agendas with case reviews, priority items, and action items with owners and due dates.</p>
+        <a href="../prompts/meeting_agenda.txt">View file</a>
+      </div>
+
+      <div class="prompt-card">
+        <h3>README.md</h3>
+        <p>Full prompt catalog with 12+ prompts covering notes, summarization, meetings, authorizations, benefits, and client communication.</p>
+        <a href="../prompts/README.md">View file</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to Use</h2>
+      <ol>
+        <li>Open the <code>.txt</code> file and copy its contents</li>
+        <li>Paste into your AI assistant (ChatGPT, Claude, local LLM)</li>
+        <li>Replace the <code>[BRACKETED PLACEHOLDERS]</code> with your client data</li>
+        <li>Review the output — you are responsible for accuracy</li>
+      </ol>
+
+      <h3>Privacy Reminder</h3>
+      <p><strong>Never paste PHI into cloud AI services.</strong> Redact names, DOBs, MRNs first. Or use the local <code>aimcp</code> tools which keep everything on your machine.</p>
+    </section>
   </main>
 
   <footer class="footer">

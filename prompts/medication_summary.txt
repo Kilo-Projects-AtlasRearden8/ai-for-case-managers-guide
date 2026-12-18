@@ -1,0 +1,14 @@
+Summarize all medication information from this client record:
+
+[PASTE RECORD TEXT]
+
+Include for each medication:
+- Name and dosage
+- Start date
+- Prescribing provider
+- Any changes (dose adjustments, switches, discontinuations)
+- Side effects mentioned
+- Lab values related to medication (e.g., A1C, BP, INR)
+- Client-reported adherence or issues
+
+Format as a simple list, most recent first.

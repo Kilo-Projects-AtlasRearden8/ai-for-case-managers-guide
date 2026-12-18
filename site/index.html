@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>AI for Case Managers Guide</title>
-  <meta name="description" "A beginner manual and toolkit for case managers in health and social services">
+  <meta name="description" content="A beginner manual and toolkit for case managers in health and social services">
   <style>
     body {font-family: Atkinson Hyperlegible, system-ui, sans-serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 0 1rem; color: #333;}
     h1, h2, h3 {color: #2a4b3c;}
@@ -11,7 +11,13 @@
     a:hover {text-decoration: underline;}
     .header {border-bottom: 2px solid #2a4b3c; padding-bottom: 1rem; margin-bottom: 1rem;}
     .footer {font-size: 0.85em; color: #666; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd;}
-    .page-header {margin-top: 2rem;}
+    nav ul {list-style: none; padding: 0; display: flex; gap: 1rem; flex-wrap: wrap;}
+    nav a {padding: 0.5rem 1rem; border: 1px solid #2a4b3c; border-radius: 4px;}
+    nav a:hover {background: #2a4b3c; color: white;}
+    .card {background: #f8f8f8; border: 1px solid #ddd; margin: 1rem 0; padding: 1.5rem; border-radius: 4px;}
+    .card h3 {margin-top: 0;}
+    code {background: #eee; padding: 0.2em 0.4em; border-radius: 3px;}
+    .command-box {background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 4px; font-family: monospace; overflow-x: auto;}
   </style>
 </head>
 <body>
@@ -26,28 +32,50 @@
       <li><a href="docs.html">Manual</a></li>
       <li><a href="prompts.html">Prompts</a></li>
       <li><a href="tools.html">Tools</a></li>
+      <li><a href="license.html">License</a></li>
     </ul>
   </nav>
 
   <main>
-    <article class="page-header">
+    <article>
       <h2>Welcome</h2>
       <p>If you're managing cases with paper notebooks and sticky notes, you're in the right place. This guide is written in plain English, step by step, never condescending.</p>
-      <p>No EHR migration required. No API keys. No third-party services seeing your client data.</p>
+      <p><strong>No EHR migration required.</strong> No API keys. No third-party services seeing your client data.</p>
     </article>
 
     <section>
-      <h3>Quick Start</h3>
-      <ol>
-        <li>Draft a client note: <code>python -m aimcp generate-note "your bullet points"</code></li>
-        <li>Summarize records: <code>python -m aimcp summarize-records notes/client-001.txt</code></li>
-        <li>Prep a meeting agenda: <code>python -m aimcp meeting-prep --cases C1 C2 --topics T1 T2</code></li>
-      </ol>
+      <h3>What You Can Do</h3>
+      <div class="card">
+        <h3>📝 Draft Client Notes</h3>
+        <p>Turn bullet points into structured, professional case notes in your voice.</p>
+        <div class="command-box">python3 -m aimcp generate-note "client: M.F., 45, hypertension\n- Landlord: eviction notice 5 days\n- New BP med causing dizziness"</div>
+      </div>
+
+      <div class="card">
+        <h3>🔍 Summarize Records</h3>
+        <p>Pull topic-specific information from long record files in seconds.</p>
+        <div class="command-box">python3 -m aimcp summarize-records examples/client-MF-001.txt --focus medications</div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Prep Meetings</h3>
+        <p>Generate agendas for team reviews, supervision, or hand-offs in under a minute.</p>
+        <div class="command-box">python3 -m aimcp meeting-prep MF-001 JR-002 --topics care-plan referrals</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="docs.html">📖 Read the Manual</a> — 7 chapters, ~4,300 words</li>
+        <li><a href="prompts.html">💡 Prompt Library</a> — Ready-to-use prompts for any AI assistant</li>
+        <li><a href="tools.html">🛠️ CLI Tools Reference</a> — Complete command documentation</li>
+        <li><a href="https://github.com/AsdaleDynamics/ai-for-case-managers-guide">GitHub Repository</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Copyright &copy; 2026 Asdale Dynamics, LLC. MIT License.</p>
-  </footer>
-</body>
+    <p>Copyright &copy; 2026 Asdale Dynamics, LLC. <a href="license.html">MIT License</a>.</p>
+  </footer</body>
 </html>

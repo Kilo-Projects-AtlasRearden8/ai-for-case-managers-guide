@@ -1,0 +1,14 @@
+Write a professional case note in plain English from these bullet points:
+
+[PASTE YOUR BULLET POINTS HERE]
+
+Format the output as:
+**Client Summary**
+- Who: [name, age, key conditions]
+- Current situation: [1-2 sentence overview]
+
+**Observations**
+- [What you saw, heard, or measured]
+
+**Plan**
+- [Next steps, referrals, follow-ups with dates]
